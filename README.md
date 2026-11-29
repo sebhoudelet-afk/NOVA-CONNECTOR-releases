@@ -1,5 +1,5 @@
 <div align="center">
-<a href="https://github.com/sebhoudelet-afk/NOVA-CONNECTOR-releases/releases/latest"><img src="captures/banniere-0.2.14.png" alt="Nova Connector 0.2.14 : nouvelle version" width="100%"></a>
+<a href="https://github.com/sebhoudelet-afk/NOVA-CONNECTOR-releases/releases/latest"><img src="captures/banniere-0.2.15.png" alt="Nova Connector 0.2.15 : nouvelle version" width="100%"></a>
 
 # Nova Connector
 
@@ -22,6 +22,10 @@ et des outils pour l'exploration, l'ingénierie, le minage, le commerce, la colo
 4. Facultatif, pour le marché, le chantier naval, le stock de ton porte-vaisseau et les infos de ton escadron : page **Station → Se connecter avec Frontier**, une seule fois, avec ton compte Frontier, Steam ou Epic. Rien d'autre à configurer. Si Frontier met fin à la connexion, l'appli te prévient.
 
 Ensuite, les nouvelles versions s'installent d'elles-mêmes : l'appli vérifie les mises à jour au démarrage. Les données de référence (exobiologie, points chauds, ingénierie…) se mettent aussi à jour sans nouvelle version.
+
+## Correctif de la 0.2.15 : plus de fausse alerte « hors de portée » pendant les sauts
+
+Depuis la 0.2.14, une alerte « hors de portée du FSD » s'affichait pendant chaque saut, puis disparaissait à l'arrivée. En plein saut, le jeu annonce déjà le système d'après, et Nova Connector mesurait sa distance depuis le système de départ, soit deux sauts d'un coup. Maintenant, le système vers lequel tu sautes reste le **prochain saut** jusqu'à l'arrivée : la distance, le bilan carburant et le nombre de sauts restants restent justes en plein vol (*Exploration → Itinéraire* et surimpression).
 
 ## Correctif de la 0.2.14 : l'itinéraire suit le jeu, même par les étoiles à neutrons
 
@@ -295,6 +299,8 @@ Licence GPL-3.0 ou ultérieure : le code source de chaque version est joint à s
 **Nova Connector** is a companion app for Elite Dangerous: your game journal live, your data shared with EDDN, EDSM and Inara, and tools for exploration, engineering, mining, trade, colonisation and your fleet carrier. The interface is available in English (Settings).
 
 **Install**: download `Nova.Connector_x.y.z_x64-setup.exe` from the [latest release](https://github.com/sebhoudelet-afk/NOVA-CONNECTOR-releases/releases/latest). The installer isn't signed yet, so Windows SmartScreen warns on first launch ("More info", then "Run anyway"). Later versions install themselves. For market, shipyard, carrier and squadron data, log in once from **Station → Log in with Frontier**: nothing else to set up (the app tells you if Frontier ends the login).
+
+**Fixed in 0.2.15**: since 0.2.14, a false "out of the FSD's range" warning showed during every jump and went away on arrival. Mid-jump the game already names the jump after it, and Nova Connector measured that one from the system you left, two jumps at once. The system you're jumping to now stays the next jump until the arrival, so the distance, the fuel check and the jumps left stay right mid-jump (Exploration → Route and the overlay).
 
 **Fixed in 0.2.14**: when the game re-plots your route through neutron stars, it doesn't write the route file again, and Nova Connector stayed stuck on the old route with a false "out of the FSD's range" warning. The route (Exploration → Route and the overlay) now follows what the game says on every jump: the next jump, the destination and the jumps left, as in the galaxy map; the systems in between are unknown then, and a note says so.
 
